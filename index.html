@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumière — Fine Art Photography</title>
+  <meta name="description" content="Museum-quality fine art photography prints. Landscape, portrait, and urban collections available as limited edition prints.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ── Navigation ─────────────────────────────────────── -->
+  <nav class="nav nav--dark" id="nav" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Lumière</a>
+      <ul class="nav__links" role="list">
+        <li><a href="index.html" class="nav__link active">Home</a></li>
+        <li><a href="shop.html" class="nav__link">Shop</a></li>
+        <li><a href="about.html" class="nav__link">About</a></li>
+      </ul>
+      <div class="nav__actions">
+        <button class="nav__cart-btn" id="cartBtn" aria-label="View cart">
+          🛒
+          <span class="nav__cart-count" id="cartCount">0</span>
+        </button>
+        <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- mobile nav -->
+  <div class="nav__mobile" id="mobileNav" role="dialog" aria-label="Mobile navigation">
+    <a href="index.html" class="nav__link active">Home</a>
+    <a href="shop.html" class="nav__link">Shop</a>
+    <a href="about.html" class="nav__link">About</a>
+    <a href="cart.html" class="btn btn-primary">View Cart</a>
+  </div>
+
+  <!-- ── Hero ───────────────────────────────────────────── -->
+  <section class="hero" id="hero" aria-label="Hero">
+    <div class="hero__bg" style="background-image: linear-gradient(to bottom,rgba(0,0,0,.2) 0%,rgba(0,0,0,.6) 100%), url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1800&q=80'); background-size:cover; background-position:center;"></div>
+    <div class="hero__content container">
+      <p class="hero__eyebrow">Limited Edition Prints</p>
+      <h1 class="hero__title">The World Through<br><em>a Different Lens</em></h1>
+      <p class="hero__subtitle">Museum-quality fine art photography printed on archival paper, ready to transform your space.</p>
+      <div class="hero__cta">
+        <a href="shop.html" class="btn btn-accent">Shop Collection</a>
+        <a href="about.html" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.6);">About the Artist</a>
+      </div>
+    </div>
+    <div class="hero__scroll" aria-hidden="true">Scroll</div>
+  </section>
+
+  <!-- ── Stats ──────────────────────────────────────────── -->
+  <div class="stats" aria-label="Studio highlights">
+    <div class="stats__grid">
+      <div class="stats__item">
+        <div class="stats__number">12+</div>
+        <div class="stats__label">Years in the Field</div>
+      </div>
+      <div class="stats__item">
+        <div class="stats__number">4.8k</div>
+        <div class="stats__label">Prints Sold</div>
+      </div>
+      <div class="stats__item">
+        <div class="stats__number">48</div>
+        <div class="stats__label">Countries Shipped</div>
+      </div>
+      <div class="stats__item">
+        <div class="stats__number">100%</div>
+        <div class="stats__label">Archival Quality</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Featured prints ────────────────────────────────── -->
+  <section class="section" aria-labelledby="featured-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag">Editor's Selection</span>
+        <h2 id="featured-heading">Featured Prints</h2>
+        <p>Hand-selected favourites from the latest collection.</p>
+      </div>
+
+      <div class="featured-grid">
+        <!-- large left card -->
+        <div class="product-card" onclick="window.location='shop.html'">
+          <img
+            class="product-card__img"
+            src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=900&q=80"
+            alt="Alpine Reflections — landscape photograph"
+            loading="lazy"
+          >
+          <div class="product-card__badge">Bestseller</div>
+          <div class="product-card__overlay">
+            <div class="product-card__title">Alpine Reflections</div>
+            <div class="product-card__price">From $149</div>
+            <a href="shop.html" class="btn btn-accent" style="font-size:.8rem;padding:10px 20px;">View Print</a>
+          </div>
+        </div>
+
+        <!-- top-right -->
+        <div class="product-card" onclick="window.location='shop.html'">
+          <img
+            class="product-card__img"
+            src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=900&q=80"
+            alt="Starfall Ridge — night sky photograph"
+            loading="lazy"
+          >
+          <div class="product-card__overlay">
+            <div class="product-card__title">Starfall Ridge</div>
+            <div class="product-card__price">From $129</div>
+            <a href="shop.html" class="btn btn-accent" style="font-size:.8rem;padding:10px 20px;">View Print</a>
+          </div>
+        </div>
+
+        <!-- bottom-right -->
+        <div class="product-card" onclick="window.location='shop.html'">
+          <img
+            class="product-card__img"
+            src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=900&q=80"
+            alt="Dawn Valley — misty valley photograph"
+            loading="lazy"
+          >
+          <div class="product-card__badge">New</div>
+          <div class="product-card__overlay">
+            <div class="product-card__title">Dawn Valley</div>
+            <div class="product-card__price">From $119</div>
+            <a href="shop.html" class="btn btn-accent" style="font-size:.8rem;padding:10px 20px;">View Print</a>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:48px;">
+        <a href="shop.html" class="btn btn-outline">View Full Collection →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── How it works ───────────────────────────────────── -->
+  <section class="section process" aria-labelledby="process-heading">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <span class="tag">Our Process</span>
+        <h2 id="process-heading">From Lens to Your Wall</h2>
+        <p>Every print is produced with obsessive care for colour accuracy and archival permanence.</p>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-step">
+          <div class="process-step__num">1</div>
+          <h3>Choose Your Print</h3>
+          <p>Browse landscapes, portraits, and urban studies. Select your preferred size and paper finish.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-step__num">2</div>
+          <h3>We Print & Inspect</h3>
+          <p>Each order is printed on Hahnemühle Fine Art paper using 12-colour pigment inks and inspected by hand.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-step__num">3</div>
+          <h3>Carefully Packaged</h3>
+          <p>Flat-packed between acid-free boards inside reinforced protective tubes for safe delivery worldwide.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-step__num">4</div>
+          <h3>Hang &amp; Enjoy</h3>
+          <p>Your print arrives with a certificate of authenticity and hanging guide. Ready to transform any room.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Testimonials ───────────────────────────────────── -->
+  <section class="section" aria-labelledby="reviews-heading">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <span class="tag">Customer Stories</span>
+        <h2 id="reviews-heading">What Collectors Say</h2>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial">
+          <div class="testimonial__stars">★★★★★</div>
+          <p class="testimonial__quote">"The Alpine Reflections print arrived perfectly packaged. The colours are stunning — far better than I expected. It's the centrepiece of our living room."</p>
+          <div class="testimonial__author">
+            <div class="testimonial__avatar" style="background: linear-gradient(135deg,#c8a96e,#9a7d52);border-radius:50%;"></div>
+            <div>
+              <div class="testimonial__name">Sarah Mitchell</div>
+              <div class="testimonial__location">London, UK</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial">
+          <div class="testimonial__stars">★★★★★</div>
+          <p class="testimonial__quote">"Second purchase from Lumière. Quality never disappoints — the Hahnemühle paper gives incredible depth. Shipped to the US in five days."</p>
+          <div class="testimonial__author">
+            <div class="testimonial__avatar" style="background: linear-gradient(135deg,#6e9dc8,#527a9a);border-radius:50%;"></div>
+            <div>
+              <div class="testimonial__name">James Kowalski</div>
+              <div class="testimonial__location">Chicago, USA</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial">
+          <div class="testimonial__stars">★★★★★</div>
+          <p class="testimonial__quote">"I gifted the Starfall Ridge print to my partner and she was blown away. The certificate of authenticity was a lovely extra touch."</p>
+          <div class="testimonial__author">
+            <div class="testimonial__avatar" style="background: linear-gradient(135deg,#c86e9d,#9a527a);border-radius:50%;"></div>
+            <div>
+              <div class="testimonial__name">Emilia Torres</div>
+              <div class="testimonial__location">Barcelona, Spain</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ────────────────────────────────────────────── -->
+  <section class="cta-banner" aria-labelledby="cta-heading">
+    <div class="container">
+      <span class="tag">Free Worldwide Shipping over $200</span>
+      <h2 id="cta-heading">Ready to Find Your Perfect Print?</h2>
+      <p>Every purchase ships with a signed certificate of authenticity and a 30-day satisfaction guarantee.</p>
+      <a href="shop.html" class="btn btn-accent" style="font-size:1rem;padding:16px 40px;">Explore the Collection</a>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────────── -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo">Lumière</div>
+          <p class="footer__about">Fine art photography prints crafted for lasting beauty. Each image is a window to the world's most extraordinary moments.</p>
+          <div class="footer__social" aria-label="Social links">
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="Pinterest">📌</a>
+            <a href="#" aria-label="Twitter">🐦</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__heading">Shop</div>
+          <nav class="footer__links" aria-label="Shop links">
+            <a href="shop.html">Landscapes</a>
+            <a href="shop.html">Portraits</a>
+            <a href="shop.html">Urban Studies</a>
+            <a href="shop.html">New Arrivals</a>
+            <a href="shop.html">Bestsellers</a>
+          </nav>
+        </div>
+        <div>
+          <div class="footer__heading">Info</div>
+          <nav class="footer__links" aria-label="Info links">
+            <a href="about.html">About the Artist</a>
+            <a href="#">Print Quality</a>
+            <a href="#">Framing Guide</a>
+            <a href="#">FAQ</a>
+          </nav>
+        </div>
+        <div>
+          <div class="footer__heading">Support</div>
+          <nav class="footer__links" aria-label="Support links">
+            <a href="#">Shipping Policy</a>
+            <a href="#">Returns</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Terms &amp; Privacy</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2026 Lumière Photography. All rights reserved.</span>
+        <span>Secure checkout · SSL encrypted</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── Toast container ────────────────────────────────── -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

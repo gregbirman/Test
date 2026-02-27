@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — Lumière Photography</title>
+  <meta name="description" content="Browse our full collection of fine art photography prints — landscapes, portraits, and urban studies.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ── Navigation ─────────────────────────────────────── -->
+  <nav class="nav scrolled" id="nav" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Lumière</a>
+      <ul class="nav__links" role="list">
+        <li><a href="index.html" class="nav__link">Home</a></li>
+        <li><a href="shop.html" class="nav__link active">Shop</a></li>
+        <li><a href="about.html" class="nav__link">About</a></li>
+      </ul>
+      <div class="nav__actions">
+        <button class="nav__cart-btn" id="cartBtn" aria-label="View cart" onclick="window.location='cart.html'">
+          🛒
+          <span class="nav__cart-count" id="cartCount">0</span>
+        </button>
+        <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- mobile nav -->
+  <div class="nav__mobile" id="mobileNav">
+    <a href="index.html" class="nav__link">Home</a>
+    <a href="shop.html" class="nav__link active">Shop</a>
+    <a href="about.html" class="nav__link">About</a>
+    <a href="cart.html" class="btn btn-primary">View Cart</a>
+  </div>
+
+  <!-- ── Page hero ──────────────────────────────────────── -->
+  <header class="page-hero" aria-label="Page header">
+    <div class="container">
+      <span class="tag">Limited Edition Prints</span>
+      <h1>The Collection</h1>
+      <p>Each print is available in a range of sizes and finishes, produced on archival Hahnemühle paper.</p>
+    </div>
+  </header>
+
+  <!-- ── Shop ───────────────────────────────────────────── -->
+  <main class="section" id="main-content">
+    <div class="container">
+
+      <!-- Filters & sort -->
+      <div class="shop-controls">
+        <div class="filter-tabs" role="tablist" aria-label="Filter by category">
+          <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter-tab" data-filter="landscape" role="tab" aria-selected="false">Landscape</button>
+          <button class="filter-tab" data-filter="night" role="tab" aria-selected="false">Night Sky</button>
+          <button class="filter-tab" data-filter="urban" role="tab" aria-selected="false">Urban</button>
+          <button class="filter-tab" data-filter="portrait" role="tab" aria-selected="false">Portrait</button>
+          <button class="filter-tab" data-filter="abstract" role="tab" aria-selected="false">Abstract</button>
+        </div>
+        <select class="sort-select" id="sortSelect" aria-label="Sort prints">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="newest">Newest</option>
+        </select>
+      </div>
+
+      <!-- Product grid -->
+      <div class="shop-grid" id="shopGrid" role="list" aria-label="Photography prints">
+        <!-- populated by JS -->
+      </div>
+
+      <!-- Print info -->
+      <div class="print-info" aria-label="Print size guide">
+        <h3>Available Print Sizes</h3>
+        <p style="color:var(--muted);font-size:.9rem;">All prints are produced on Hahnemühle Photo Rag 308gsm or German Etching 310gsm. Each includes a signed Certificate of Authenticity.</p>
+        <div class="print-sizes">
+          <div class="print-size-card">
+            <h4>Small</h4>
+            <p>8×10 in / 20×25 cm</p>
+            <p style="color:var(--accent);font-weight:600;margin-top:6px;">From $49</p>
+          </div>
+          <div class="print-size-card">
+            <h4>Medium</h4>
+            <p>12×16 in / 30×40 cm</p>
+            <p style="color:var(--accent);font-weight:600;margin-top:6px;">From $99</p>
+          </div>
+          <div class="print-size-card">
+            <h4>Large</h4>
+            <p>18×24 in / 45×60 cm</p>
+            <p style="color:var(--accent);font-weight:600;margin-top:6px;">From $149</p>
+          </div>
+          <div class="print-size-card">
+            <h4>XL</h4>
+            <p>24×36 in / 60×90 cm</p>
+            <p style="color:var(--accent);font-weight:600;margin-top:6px;">From $229</p>
+          </div>
+          <div class="print-size-card">
+            <h4>XXL</h4>
+            <p>36×48 in / 90×120 cm</p>
+            <p style="color:var(--accent);font-weight:600;margin-top:6px;">From $349</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ── Lightbox ───────────────────────────────────────── -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Product detail">
+    <div class="lightbox__inner">
+      <button class="lightbox__close" id="lightboxClose" aria-label="Close">✕</button>
+      <img class="lightbox__img" id="lightboxImg" src="" alt="">
+      <div class="lightbox__details">
+        <div class="lightbox__cat" id="lightboxCat"></div>
+        <h2 class="lightbox__title" id="lightboxTitle"></h2>
+        <p class="lightbox__desc" id="lightboxDesc"></p>
+        <div class="lightbox__price" id="lightboxPrice"></div>
+
+        <div class="lightbox__variants">
+          <label>Size</label>
+          <div class="variant-btns" id="sizeVariants">
+            <button class="variant-btn selected" data-size="Small" data-price-add="0">Small</button>
+            <button class="variant-btn" data-size="Medium" data-price-add="50">Medium</button>
+            <button class="variant-btn" data-size="Large" data-price-add="100">Large</button>
+            <button class="variant-btn" data-size="XL" data-price-add="180">XL</button>
+          </div>
+        </div>
+
+        <div class="lightbox__variants">
+          <label>Paper Finish</label>
+          <div class="variant-btns" id="finishVariants">
+            <button class="variant-btn selected" data-finish="Matte">Matte</button>
+            <button class="variant-btn" data-finish="Lustre">Lustre</button>
+          </div>
+        </div>
+
+        <button class="btn btn-accent lightbox__add" id="lightboxAdd">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Footer ─────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo">Lumière</div>
+          <p class="footer__about">Fine art photography prints crafted for lasting beauty.</p>
+          <div class="footer__social">
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="Pinterest">📌</a>
+            <a href="#" aria-label="Twitter">🐦</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__heading">Shop</div>
+          <nav class="footer__links">
+            <a href="shop.html">Landscapes</a>
+            <a href="shop.html">Portraits</a>
+            <a href="shop.html">Urban Studies</a>
+            <a href="shop.html">New Arrivals</a>
+          </nav>
+        </div>
+        <div>
+          <div class="footer__heading">Info</div>
+          <nav class="footer__links">
+            <a href="about.html">About the Artist</a>
+            <a href="#">Print Quality</a>
+            <a href="#">FAQ</a>
+          </nav>
+        </div>
+        <div>
+          <div class="footer__heading">Support</div>
+          <nav class="footer__links">
+            <a href="#">Shipping Policy</a>
+            <a href="#">Returns</a>
+            <a href="#">Contact Us</a>
+          </nav>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Lumière Photography. All rights reserved.</span>
+        <span>Secure checkout · SSL encrypted</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>

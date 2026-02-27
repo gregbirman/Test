@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Lumière Photography</title>
+  <meta name="description" content="Learn about the artist behind Lumière — a fine art photographer capturing the world's extraordinary moments.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ── About-page specific styles ─────────────────────── */
+    .gear-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 32px;
+    }
+    .gear-card {
+      background: var(--light);
+      border-radius: 6px;
+      padding: 24px;
+    }
+    .gear-card__icon { font-size: 1.6rem; margin-bottom: 12px; }
+    .gear-card h4 { font-size: .95rem; margin-bottom: 4px; }
+    .gear-card p  { font-size: .82rem; color: var(--muted); }
+
+    .contact-form {
+      background: var(--light);
+      border-radius: 8px;
+      padding: 48px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block;
+      font-size: .82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      font-size: .92rem;
+      font-family: inherit;
+      background: var(--white);
+      transition: border-color var(--transition);
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } }
+
+    .timeline { position: relative; padding-left: 32px; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 8px; top: 6px; bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+    .timeline-item { position: relative; margin-bottom: 36px; }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -28px; top: 6px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--white);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+    .timeline-item__year {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .timeline-item h4 { font-size: 1rem; margin-bottom: 4px; }
+    .timeline-item p  { font-size: .88rem; color: var(--muted); line-height: 1.7; }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ─────────────────────────────────────── -->
+  <nav class="nav scrolled" id="nav" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Lumière</a>
+      <ul class="nav__links" role="list">
+        <li><a href="index.html" class="nav__link">Home</a></li>
+        <li><a href="shop.html" class="nav__link">Shop</a></li>
+        <li><a href="about.html" class="nav__link active">About</a></li>
+      </ul>
+      <div class="nav__actions">
+        <button class="nav__cart-btn" id="cartBtn" aria-label="View cart" onclick="window.location='cart.html'">
+          🛒
+          <span class="nav__cart-count" id="cartCount">0</span>
+        </button>
+        <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- mobile nav -->
+  <div class="nav__mobile" id="mobileNav">
+    <a href="index.html" class="nav__link">Home</a>
+    <a href="shop.html" class="nav__link">Shop</a>
+    <a href="about.html" class="nav__link active">About</a>
+    <a href="cart.html" class="btn btn-primary">View Cart</a>
+  </div>
+
+  <!-- ── Page hero ──────────────────────────────────────── -->
+  <header class="page-hero" aria-label="Page header">
+    <div class="container">
+      <span class="tag">The Artist</span>
+      <h1>Behind the Lens</h1>
+      <p>Twelve years. Six continents. One obsession: capturing light.</p>
+    </div>
+  </header>
+
+  <!-- ── Main bio ───────────────────────────────────────── -->
+  <section class="section" aria-labelledby="bio-heading">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img-stack">
+          <img
+            src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=800&q=80"
+            alt="Photographer with camera in mountain landscape"
+            loading="lazy"
+          >
+          <img
+            class="about-img-stack__accent"
+            src="https://images.unsplash.com/photo-1452421822248-d4c2b47f0c81?w=500&q=80"
+            alt="Close-up of camera equipment"
+            loading="lazy"
+          >
+        </div>
+        <div class="about-text">
+          <span class="tag">My Story</span>
+          <h2 id="bio-heading">A Lifelong Pursuit of the Perfect Frame</h2>
+          <p>I'm Alex Dumont — a fine art photographer based between the Swiss Alps and New York City. For over a decade I have chased light from Patagonian glaciers to Mongolian steppes, from Tokyo alleyways to Icelandic sea stacks.</p>
+          <p>My work centres on the tension between permanence and transience: the fraction of a second a mountain face catches the last pink light; the silhouette of a stranger crossing a rain-soaked street. Photography lets me make that fraction last forever.</p>
+          <p>Every print in the Lumière collection is a window to a moment I wanted to share — produced to museum-quality standards so it can live on your wall for generations.</p>
+
+          <div class="signature">Alex Dumont</div>
+
+          <div class="awards">
+            <div class="award">
+              <div class="award__num">48+</div>
+              <div class="award__label">Countries Visited</div>
+            </div>
+            <div class="award">
+              <div class="award__num">17</div>
+              <div class="award__label">Awards Won</div>
+            </div>
+            <div class="award">
+              <div class="award__num">4</div>
+              <div class="award__label">Solo Exhibitions</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Journey timeline ───────────────────────────────── -->
+  <section class="section section--sm" style="background:var(--light);" aria-labelledby="journey-heading">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;" class="about-grid">
+        <div>
+          <span class="tag">The Journey</span>
+          <h2 id="journey-heading">Milestones</h2>
+          <p style="color:var(--muted);margin-top:12px;line-height:1.8;">From picking up a cheap film camera at sixteen to printing work for international galleries — a brief history.</p>
+        </div>
+        <div class="timeline" role="list">
+          <div class="timeline-item" role="listitem">
+            <div class="timeline-item__year">2012</div>
+            <h4>First Trip to Iceland</h4>
+            <p>Sold my car, bought a one-way ticket. Two weeks living out of a campervan chasing the Northern Lights.</p>
+          </div>
+          <div class="timeline-item" role="listitem">
+            <div class="timeline-item__year">2014</div>
+            <h4>International Photography Award</h4>
+            <p>First major recognition — Best Landscape at the Sony World Photography Awards.</p>
+          </div>
+          <div class="timeline-item" role="listitem">
+            <div class="timeline-item__year">2017</div>
+            <h4>Solo Exhibition — Paris</h4>
+            <p>Galerie Obscura, Marais district. 36 large-format prints. Sold out in the first week.</p>
+          </div>
+          <div class="timeline-item" role="listitem">
+            <div class="timeline-item__year">2020</div>
+            <h4>Lumière Founded</h4>
+            <p>Launched the online print shop to make fine art photography accessible to collectors worldwide.</p>
+          </div>
+          <div class="timeline-item" role="listitem">
+            <div class="timeline-item__year">2025</div>
+            <h4>4,000th Print Shipped</h4>
+            <p>Prints now hanging in homes across 48 countries on six continents.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Camera gear ────────────────────────────────────── -->
+  <section class="section" aria-labelledby="gear-heading">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <span class="tag">The Kit</span>
+        <h2 id="gear-heading">Gear I Shoot With</h2>
+        <p>Every tool chosen for image quality and reliability in extreme conditions.</p>
+      </div>
+
+      <div class="gear-grid">
+        <div class="gear-card">
+          <div class="gear-card__icon">📷</div>
+          <h4>Nikon Z9</h4>
+          <p>Primary body — 45MP stacked sensor, built for harsh environments</p>
+        </div>
+        <div class="gear-card">
+          <div class="gear-card__icon">🔭</div>
+          <h4>Nikon Z 24–70mm f/2.8</h4>
+          <p>Versatile workhorse lens covering most landscape and street work</p>
+        </div>
+        <div class="gear-card">
+          <div class="gear-card__icon">🌙</div>
+          <h4>Nikon Z 14–24mm f/2.8</h4>
+          <p>Ultra-wide for night skies, interiors, and dramatic foregrounds</p>
+        </div>
+        <div class="gear-card">
+          <div class="gear-card__icon">🖨️</div>
+          <h4>Epson SC-P9500</h4>
+          <p>12-colour UltraChrome Pro pigment inks — 44-inch wide-format printing</p>
+        </div>
+        <div class="gear-card">
+          <div class="gear-card__icon">🎨</div>
+          <h4>Hahnemühle Paper</h4>
+          <p>Photo Rag 308gsm &amp; German Etching 310gsm — our standard archival media</p>
+        </div>
+        <div class="gear-card">
+          <div class="gear-card__icon">🖥️</div>
+          <h4>Eizo CG2700X</h4>
+          <p>Reference-grade monitor calibrated to ISO 12646 for print-accurate colour</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact ────────────────────────────────────────── -->
+  <section class="section" style="background:var(--light);" aria-labelledby="contact-heading">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <span class="tag">Get in Touch</span>
+        <h2 id="contact-heading">Commission or Enquire</h2>
+        <p>Custom commissions, licensing, and exhibition enquiries welcome.</p>
+      </div>
+
+      <form class="contact-form" id="contactForm" novalidate aria-label="Contact form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="contactName">Name</label>
+            <input type="text" id="contactName" name="name" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label for="contactEmail">Email</label>
+            <input type="email" id="contactEmail" name="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="contactSubject">Subject</label>
+          <select id="contactSubject" name="subject">
+            <option value="">Select a topic…</option>
+            <option value="commission">Custom Commission</option>
+            <option value="licensing">Licensing / Commercial Use</option>
+            <option value="exhibition">Exhibition Enquiry</option>
+            <option value="order">Order Support</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="contactMessage">Message</label>
+          <textarea id="contactMessage" name="message" placeholder="Tell me about your project or question…" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-accent" style="width:100%;justify-content:center;">Send Message</button>
+        <p id="formMsg" style="text-align:center;margin-top:12px;font-size:.88rem;min-height:20px;"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo">Lumière</div>
+          <p class="footer__about">Fine art photography prints crafted for lasting beauty.</p>
+          <div class="footer__social">
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="Pinterest">📌</a>
+            <a href="#" aria-label="Twitter">🐦</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__heading">Shop</div>
+          <nav class="footer__links">
+            <a href="shop.html">Landscapes</a>
+            <a href="shop.html">Portraits</a>
+            <a href="shop.html">Urban Studies</a>
+          </nav>
+        </div>
+        <div>
+          <div class="footer__heading">Info</div>
+          <nav class="footer__links">
+            <a href="about.html">About the Artist</a>
+            <a href="#">Print Quality</a>
+            <a href="#">FAQ</a>
+          </nav>
+        </div>
+        <div>
+          <div class="footer__heading">Support</div>
+          <nav class="footer__links">
+            <a href="#">Shipping Policy</a>
+            <a href="#">Returns</a>
+            <a href="#">Contact</a>
+          </nav>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Lumière Photography. All rights reserved.</span>
+        <span>Secure checkout · SSL encrypted</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Contact form
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('contactName').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const msg = document.getElementById('contactMessage').value.trim();
+      const msgEl = document.getElementById('formMsg');
+
+      if (!name || !email || !msg) {
+        msgEl.style.color = 'var(--danger)';
+        msgEl.textContent = 'Please fill in all required fields.';
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        msgEl.style.color = 'var(--danger)';
+        msgEl.textContent = 'Please enter a valid email address.';
+        return;
+      }
+
+      // Simulate send
+      const btn = this.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      setTimeout(() => {
+        this.reset();
+        msgEl.style.color = '#2ecc71';
+        msgEl.textContent = '✓ Message sent! I will get back to you within 2 business days.';
+        btn.disabled = false;
+        btn.textContent = 'Send Message';
+      }, 1200);
+    });
+  </script>
+</body>
+</html>

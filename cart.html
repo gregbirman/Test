@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart — Lumière Photography</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ── Navigation ─────────────────────────────────────── -->
+  <nav class="nav scrolled" id="nav" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Lumière</a>
+      <ul class="nav__links" role="list">
+        <li><a href="index.html" class="nav__link">Home</a></li>
+        <li><a href="shop.html" class="nav__link">Shop</a></li>
+        <li><a href="about.html" class="nav__link">About</a></li>
+      </ul>
+      <div class="nav__actions">
+        <button class="nav__cart-btn" id="cartBtn" aria-label="View cart">
+          🛒
+          <span class="nav__cart-count" id="cartCount">0</span>
+        </button>
+        <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- mobile nav -->
+  <div class="nav__mobile" id="mobileNav">
+    <a href="index.html" class="nav__link">Home</a>
+    <a href="shop.html" class="nav__link">Shop</a>
+    <a href="about.html" class="nav__link">About</a>
+    <a href="cart.html" class="btn btn-primary">View Cart</a>
+  </div>
+
+  <!-- ── Page hero ──────────────────────────────────────── -->
+  <header class="page-hero" aria-label="Page header">
+    <div class="container">
+      <h1>Your Cart</h1>
+      <p>Review your selected prints before checkout.</p>
+    </div>
+  </header>
+
+  <!-- ── Cart content ───────────────────────────────────── -->
+  <main class="section section--sm" id="main-content">
+    <div class="container">
+
+      <!-- empty state (shown when cart is empty) -->
+      <div class="cart-empty" id="cartEmpty" style="display:none;">
+        <div style="font-size:3rem;margin-bottom:20px;">🖼️</div>
+        <h2>Your cart is empty</h2>
+        <p>Discover our collection of fine art photography prints.</p>
+        <a href="shop.html" class="btn btn-accent">Browse Collection</a>
+      </div>
+
+      <!-- cart layout (shown when items present) -->
+      <div class="cart-layout" id="cartLayout">
+
+        <!-- Items column -->
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;padding-bottom:16px;border-bottom:2px solid var(--border);">
+            <h2 style="font-size:1.2rem;">Items (<span id="itemCount">0</span>)</h2>
+            <button class="btn-ghost" id="clearCartBtn" style="font-size:.82rem;">Clear all</button>
+          </div>
+          <div id="cartItems" role="list" aria-label="Cart items">
+            <!-- populated by JS -->
+          </div>
+        </div>
+
+        <!-- Summary column -->
+        <aside class="cart-summary" aria-label="Order summary">
+          <h3>Order Summary</h3>
+
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="summarySubtotal">$0.00</span>
+          </div>
+          <div class="summary-row" id="discountRow" style="display:none;color:var(--danger);">
+            <span>Discount</span>
+            <span id="summaryDiscount">−$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span id="summaryShipping">Calculated at checkout</span>
+          </div>
+          <div class="summary-row">
+            <span>Tax (est.)</span>
+            <span id="summaryTax">$0.00</span>
+          </div>
+          <div class="summary-row summary-row--total">
+            <span>Total</span>
+            <span id="summaryTotal">$0.00</span>
+          </div>
+
+          <!-- Promo code -->
+          <div class="promo-row">
+            <input
+              class="promo-input"
+              type="text"
+              id="promoInput"
+              placeholder="Promo code"
+              aria-label="Enter promo code"
+            >
+            <button class="btn btn-outline" id="promoBtn" style="padding:10px 18px;font-size:.82rem;">Apply</button>
+          </div>
+          <p id="promoMsg" style="font-size:.78rem;margin-top:-8px;margin-bottom:8px;min-height:16px;"></p>
+
+          <button class="btn btn-accent" id="checkoutBtn" style="width:100%;justify-content:center;font-size:.95rem;padding:16px;">
+            Proceed to Checkout →
+          </button>
+          <a href="shop.html" class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:8px;">
+            ← Continue Shopping
+          </a>
+
+          <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--border);">
+            <p style="font-size:.78rem;color:var(--muted);text-align:center;line-height:1.8;">
+              🔒 Secure checkout &nbsp;·&nbsp; 30-day returns<br>
+              🌍 Worldwide shipping &nbsp;·&nbsp; Tracked delivery
+            </p>
+          </div>
+        </aside>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ── Checkout modal ─────────────────────────────────── -->
+  <div class="lightbox" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Checkout">
+    <div style="background:var(--white);border-radius:12px;padding:48px;max-width:480px;width:100%;position:relative;text-align:center;">
+      <button class="lightbox__close" id="checkoutClose" style="top:-16px;right:-16px;" aria-label="Close">✕</button>
+      <div style="font-size:3.5rem;margin-bottom:20px;">✅</div>
+      <h2 style="margin-bottom:12px;">Order Placed!</h2>
+      <p style="color:var(--muted);margin-bottom:8px;">Thank you for your purchase. You will receive a confirmation email shortly.</p>
+      <p style="color:var(--muted);font-size:.88rem;margin-bottom:32px;">Your prints will be produced and shipped within 3–5 business days.</p>
+      <a href="index.html" class="btn btn-accent" style="width:100%;justify-content:center;">Back to Home</a>
+    </div>
+  </div>
+
+  <!-- ── Footer ─────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo">Lumière</div>
+          <p class="footer__about">Fine art photography prints crafted for lasting beauty.</p>
+          <div class="footer__social">
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="Pinterest">📌</a>
+            <a href="#" aria-label="Twitter">🐦</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__heading">Shop</div>
+          <nav class="footer__links">
+            <a href="shop.html">Landscapes</a>
+            <a href="shop.html">Portraits</a>
+            <a href="shop.html">Urban Studies</a>
+          </nav>
+        </div>
+        <div>
+          <div class="footer__heading">Info</div>
+          <nav class="footer__links">
+            <a href="about.html">About the Artist</a>
+            <a href="#">Print Quality</a>
+            <a href="#">FAQ</a>
+          </nav>
+        </div>
+        <div>
+          <div class="footer__heading">Support</div>
+          <nav class="footer__links">
+            <a href="#">Shipping Policy</a>
+            <a href="#">Returns</a>
+            <a href="#">Contact</a>
+          </nav>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Lumière Photography. All rights reserved.</span>
+        <span>Secure checkout · SSL encrypted</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>
